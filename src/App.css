@@ -1,0 +1,240 @@
+/* ===== Landing Container ===== */
+.landing {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  text-align: center;
+}
+
+/* ===== Brand Name ===== */
+.brand {
+  font-size: clamp(3.2rem, 8vw, 7rem);
+  font-weight: 300;
+  letter-spacing: 0.06em;
+  line-height: 1.1;
+  color: var(--text);
+  opacity: 0;
+  transform: translateY(24px);
+  animation: fadeUp 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.3s forwards;
+}
+
+/* ===== Tagline ===== */
+.tagline {
+  font-size: clamp(1rem, 2.2vw, 1.45rem);
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  margin-top: 1.2rem;
+  opacity: 0;
+  transform: translateY(16px);
+  animation: fadeUp 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.8s forwards;
+}
+
+/* ===== Decorative Line ===== */
+.divider {
+  width: 48px;
+  height: 1px;
+  background: var(--text);
+  margin: 2rem auto;
+  opacity: 0;
+  transform: scaleX(0);
+  animation: scaleIn 1s cubic-bezier(0.16, 1, 0.3, 1) 1.2s forwards;
+}
+
+/* ===== CTA Button ===== */
+.cta {
+  display: inline-block;
+  padding: 14px 44px;
+  font-family: var(--font-serif);
+  font-size: clamp(0.9rem, 1.4vw, 1.05rem);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--bg);
+  background: var(--text);
+  border: none;
+  border-radius: 0;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.45s ease;
+  opacity: 0;
+  transform: translateY(16px);
+  animation: fadeUp 1.4s cubic-bezier(0.16, 1, 0.3, 1) 1.5s forwards;
+}
+
+.cta::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 0%;
+  background: var(--text-muted);
+  transition: height 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: -1;
+}
+
+.cta:hover {
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 6px 24px rgba(26, 26, 26, 0.12);
+}
+
+.cta:hover::after {
+  height: 100%;
+}
+
+.cta:active {
+  transform: translateY(0px) scale(1);
+  box-shadow: 0 2px 8px rgba(26, 26, 26, 0.08);
+  transition-duration: 0.15s;
+}
+
+/* ===== Subtle bottom credit ===== */
+.credit {
+  position: fixed;
+  bottom: 1.6rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.7rem;
+  font-weight: 400;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent);
+  z-index: 2;
+  opacity: 0;
+  animation: fadeIn 1.2s ease 2.2s forwards;
+}
+
+/* ===== Floating particles ===== */
+.particles {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.particle {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: var(--accent);
+  border-radius: 50%;
+  opacity: 0;
+  animation: float 12s ease-in-out infinite;
+}
+
+.particle:nth-child(1) {
+  left: 15%;
+  top: 20%;
+  animation-delay: 0s;
+  animation-duration: 14s;
+}
+.particle:nth-child(2) {
+  left: 75%;
+  top: 60%;
+  animation-delay: 2s;
+  animation-duration: 11s;
+}
+.particle:nth-child(3) {
+  left: 40%;
+  top: 80%;
+  animation-delay: 4s;
+  animation-duration: 16s;
+}
+.particle:nth-child(4) {
+  left: 85%;
+  top: 25%;
+  animation-delay: 1s;
+  animation-duration: 13s;
+}
+.particle:nth-child(5) {
+  left: 55%;
+  top: 45%;
+  animation-delay: 3s;
+  animation-duration: 15s;
+}
+.particle:nth-child(6) {
+  left: 25%;
+  top: 70%;
+  animation-delay: 5s;
+  animation-duration: 12s;
+}
+
+/* ===== Animations ===== */
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  to {
+    opacity: 0.4;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    opacity: 0;
+    transform: translateY(0) translateX(0);
+  }
+  25% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 0.15;
+    transform: translateY(-40px) translateX(15px);
+  }
+  75% {
+    opacity: 0.25;
+  }
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 600px) {
+  .landing {
+    padding: 1.5rem;
+  }
+
+  .cta {
+    padding: 12px 36px;
+    letter-spacing: 0.1em;
+  }
+
+  .divider {
+    width: 36px;
+    margin: 1.6rem auto;
+  }
+}
+
+@media (max-width: 360px) {
+  .cta {
+    padding: 11px 28px;
+    font-size: 0.85rem;
+  }
+}
