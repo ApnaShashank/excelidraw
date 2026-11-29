@@ -1,16 +1,50 @@
-# React + Vite
+# excelidraw
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+`excelidraw` is a web application by Shashank Gupta. This README describes what is actually in the repository — see the file list below.
 
-Currently, two official plugins are available:
+## What it does
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+This repository contains the source code for excelidraw. The details below are taken from the files in this repo.
 
-## React Compiler
+## Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Static assets live in `public/`
+- Server code lives in `server/`
+- Source code lives in `src/`
 
-## Expanding the ESLint configuration
+## Tech stack
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- konva
+- React
+- react-konva
+- react-router-dom
+- socket.io-client
+- use-image
+- @eslint/js
+- @vitejs/plugin-react
+- eslint
+- eslint-plugin-react-hooks
+
+## How to run
+
+```bash
+npm install
+npm run dev
+```
+
+## Project structure
+
+- `.gitignore`
+- `README.md`
+- `eslint.config.js`
+- `index.html`
+- `package-lock.json`
+- `package.json`
+- `public/`
+- `server/`
+- `src/`
+- `vite.config.js`
+
+## Author
+
+Shashank Gupta — GitHub: https://github.com/ApnaShashank · Portfolio: https://shashankqoder.vercel.app
